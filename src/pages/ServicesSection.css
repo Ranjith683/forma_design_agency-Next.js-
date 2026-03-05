@@ -1,0 +1,101 @@
+/* src/pages/ServicesSection.css */
+
+/* ── Section ── */
+.services {
+  background: #050508;
+}
+
+/* ── Grid Layout ── */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* ── Card Base ── */
+.service-card {
+  padding: 36px 28px;
+  border-radius: 16px;
+  border: 1px solid;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  /* Animation start state */
+  opacity: 0;
+  transform: translateY(50px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* ── Card Visible (after IntersectionObserver) ── */
+.service-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Icon ── */
+.service-card__icon {
+  font-size: 30px;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  transition: box-shadow 0.3s ease;
+}
+
+/* ── Title ── */
+.service-card__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+/* ── Description ── */
+.service-card__desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* ── Tags Row ── */
+.service-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.service-card__tag {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid;
+  letter-spacing: 0.04em;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── Learn More Arrow ── */
+.service-card__arrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+}

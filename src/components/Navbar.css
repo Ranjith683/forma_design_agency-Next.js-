@@ -1,0 +1,157 @@
+/* src/components/Navbar.css */
+
+/* ── Base Navbar ── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 5%;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ── Scrolled state: adds blur bg ── */
+.navbar--scrolled {
+  background: rgba(5, 5, 8, 0.85);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ── Logo ── */
+.navbar__logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  user-select: none;
+}
+.navbar__logo-dot {
+  color: #ff5733;
+}
+
+/* ── Desktop nav links ── */
+.navbar__links {
+  display: flex;
+  list-style: none;
+  gap: 36px;
+}
+
+.navbar__link {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.02em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  padding: 0;
+}
+.navbar__link:hover {
+  color: #ffffff;
+}
+
+/* ── Right side controls ── */
+.navbar__controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ── Theme toggle button ── */
+.navbar__theme-btn {
+  font-size: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 6px 10px;
+  transition: transform 0.2s ease;
+}
+.navbar__theme-btn:hover {
+  transform: scale(1.1);
+}
+
+/* ── CTA button ── */
+.navbar__cta {
+  padding: 9px 22px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff5733, #ff3d14);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.navbar__cta:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 87, 51, 0.4);
+}
+
+/* ── Hamburger (hidden on desktop) ── */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.bar {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* ── Mobile menu dropdown ── */
+.navbar__mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(8, 8, 14, 0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0 24px;
+  animation: fadeInDown 0.25s ease;
+}
+
+.navbar__mobile-link {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: left;
+  padding: 14px 5%;
+  transition: color 0.2s ease, background 0.2s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.navbar__mobile-link:hover {
+  color: #ff5733;
+  background: rgba(255, 87, 51, 0.05);
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive breakpoint ── */
+@media (max-width: 768px) {
+  .navbar__links {
+    display: none;
+  }
+  .navbar__cta {
+    display: none;
+  }
+  .navbar__hamburger {
+    display: flex;
+  }
+}
